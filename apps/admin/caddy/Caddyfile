@@ -26,6 +26,9 @@
 	}
 
 	# SPA fallback: the admin build is served from /god-mode
+	# Kalbe: the app's router basename is /god-mode/, so /god-mode (no slash) renders nothing
+	# (endless spinner). Upstream's proxy redirects this; the Helm chart has no proxy, so do it here.
+	redir /god-mode /god-mode/ permanent
 	try_files {path} /god-mode/index.html
 	file_server
 
