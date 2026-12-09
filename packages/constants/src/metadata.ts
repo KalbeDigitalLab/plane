@@ -4,6 +4,10 @@
  * See the LICENSE file for details.
  */
 
+// Kalbe white-label (AGPL-3.0 section 13): users of this modified version must be offered its source.
+// Update the branch when rebuilding from a new upstream version.
+export const KALBE_SOURCE_CODE_URL = "https://github.com/KalbeDigitalLab/plane/tree/kalbe/v1.5.1";
+
 export const SITE_NAME = "Kalbe Plane | Project management";
 export const SITE_TITLE = "Kalbe Plane | Project management";
 export const SITE_DESCRIPTION =

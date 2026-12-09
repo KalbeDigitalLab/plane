@@ -7,7 +7,7 @@
 import React, { useState } from "react";
 import { observer } from "mobx-react";
 import { HelpOutline, PagesOutline, UserAltOutline } from "@makeplane/propel/icons";
-import { TALK_TO_SALES_URL } from "@plane/constants";
+import { KALBE_SOURCE_CODE_URL, TALK_TO_SALES_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 // ui
 import { Icon } from "@makeplane/propel/components/icon";
@@ -71,6 +71,11 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
           <MenuItem
             label="Forum"
             onClick={() => window.open("https://forum.plane.so", "_blank", "noopener,noreferrer")}
+          />
+          <MenuSeparator />
+          <MenuItem
+            label="Source code (AGPL-3.0)"
+            onClick={() => window.open(KALBE_SOURCE_CODE_URL, "_blank", "noopener,noreferrer")}
           />
         </MenuContent>
       </Menu>
