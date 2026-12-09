@@ -14,3 +14,14 @@ Brand values: product name **Kalbe Plane**; colours dark green `#076535` (primar
 
 Each branding change is one commit on `kalbe/<version>`, so it can be cherry-picked onto the next
 upstream tag. Plane's copyright and AGPL-3.0 licence notices are kept unchanged.
+
+## Regenerating raster assets
+
+`gen_assets.py` rebuilds every favicon, app icon, loading spinner GIF, the "instance not ready"
+graphics, `og-image.png` and the backend email `Logo.png` from `kalbe-logo-source.png`
+(it only overwrites files that already exist upstream):
+
+```bash
+python3 -m venv /tmp/brand-venv && /tmp/brand-venv/bin/pip install pillow
+/tmp/brand-venv/bin/python -I branding/gen_assets.py .
+```
