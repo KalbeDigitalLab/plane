@@ -9,14 +9,9 @@
 :3000 {
 	root * /usr/share/caddy/html
 
-	# Per-client-IP rate limiting for static asset requests
-	rate_limit {
-		zone static {
-			key {client_ip}
-			events 300
-			window 1m
-		}
-	}
+	# Kalbe: no per-IP rate limit here. Behind the OpenShift router every user has the router's
+	# IP, so one shared 300/min budget returned 429 for everyone. These are static files;
+	# the API keeps its own per-client throttles.
 
 	# Security headers (HSTS is set at the TLS terminator)
 	header {
